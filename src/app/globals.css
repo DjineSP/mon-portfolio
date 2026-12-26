@@ -1,26 +1,349 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-bricolage), system-ui, -apple-system, sans-serif;
+  --font-name: var(--font-gloock), Georgia, serif;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --canvas: #f5f5f2;
+  --ink: #101214;
+  --ink-muted: #52565e;
+  --hairline: rgba(16, 18, 20, 0.16);
+  --accent: #0f6e66;
+  --hero: #0f6e66;
+  --pill: #e8e4dc;
+  --pill-hover: #d8d3c8;
+  --pill-ink: #101214;
+  --activity-0: #e2e3dc;
+  --activity-1: #78b8af;
+  --activity-2: #3d938a;
+  --activity-3: #0f6e66;
+  --activity-4: #073b37;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  color-scheme: dark;
+  --canvas: #0c1110;
+  --ink: #f4f4f1;
+  --ink-muted: #a4aeac;
+  --hairline: rgba(244, 244, 241, 0.18);
+  --accent: #4fc4b8;
+  --hero: #0b4f49;
+  --pill: #101a18;
+  --pill-hover: #22302d;
+  --pill-ink: #f4f4f1;
+  --activity-0: #1c2523;
+  --activity-1: #17504a;
+  --activity-2: #23786f;
+  --activity-3: #3fab9f;
+  --activity-4: #a0eee2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: #f5f5f2;
+    color: #0b4a45;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .section {
+    padding: clamp(4.5rem, 10vw, 8.5rem) var(--gutter);
+  }
+
+  .section + .section {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .section-title {
+    margin-bottom: 2.5rem;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-head .section-title {
+    margin-bottom: 0;
+  }
+
+  /* Aplat vert : l'encre, le fond et l'accent sont redéfinis à l'intérieur. */
+  .band {
+    --ink: #f5f5f2;
+    --ink-muted: #d6e6e2;
+    --canvas: #0b4a45;
+    --accent: #7fe3d4;
+    background-color: var(--hero);
+    color: var(--ink);
+  }
+
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .page-heading {
+    padding: clamp(2.5rem, 7vw, 6rem) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .page-title {
+    font-family: var(--font-name);
+    font-size: clamp(3.25rem, 9vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+
+  .text-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 0.3em;
+  }
+
+  .text-link:hover {
+    text-decoration: underline;
+  }
+
+  .activity-label {
+    fill: var(--ink-muted);
+    font-size: 10px;
+  }
+
+  .activity-0 {
+    fill: var(--activity-0);
+  }
+
+  .activity-1 {
+    fill: var(--activity-1);
+  }
+
+  .activity-2 {
+    fill: var(--activity-2);
+  }
+
+  .activity-3 {
+    fill: var(--activity-3);
+  }
+
+  .activity-4 {
+    fill: var(--activity-4);
+  }
+
+  .hero-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.25rem var(--gutter);
+  }
+
+  .hero-nav {
+    display: flex;
+    order: 1;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background-color: var(--pill);
+    color: var(--pill-ink);
+    font-weight: 600;
+  }
+
+  .hero-nav-link,
+  .hero-nav-contact,
+  .theme-toggle {
+    display: inline-flex;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    transition: background-color 150ms;
+  }
+
+  .hero-nav-link {
+    padding-inline: clamp(0.5rem, 3vw, 1.125rem);
+  }
+
+  .hero-nav-link:hover,
+  .hero-nav-link[aria-current],
+  .theme-toggle:hover {
+    background-color: var(--pill-hover);
+  }
+
+  .hero-nav-contact {
+    width: 2.75rem;
+    flex-shrink: 0;
+    background-color: var(--pill-ink);
+    color: var(--pill);
+  }
+
+  .hero-nav-contact:hover {
+    opacity: 0.85;
+  }
+
+  .theme-toggle:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .hero-nav a:focus-visible {
+    outline-color: var(--pill-ink);
+    outline-offset: 2px;
+  }
+
+  .theme-toggle {
+    width: 3.25rem;
+    height: 3.25rem;
+    cursor: pointer;
+    background-color: var(--pill);
+    color: var(--pill-ink);
+  }
+
+  .hero-text {
+    container-type: inline-size;
+    margin: 2rem var(--gutter) 2.5rem;
+  }
+
+  /* Le nom tient sur une ligne et occupe toute la largeur de la colonne. */
+  .hero-name {
+    font-family: var(--font-name);
+    font-size: min(15cqi, 16svh);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  .hero-button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding-inline: 1.5rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 600;
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
+
+  .hero-button-primary {
+    background-color: var(--ink);
+    color: var(--canvas);
+  }
+
+  .hero-button-primary:hover {
+    border-color: var(--accent);
+    background-color: var(--accent);
+  }
+
+  .hero-button-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .hero-button:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  /* L'épaule gauche est coupée par la photo : le portrait reste collé au bord gauche et au bas. */
+  .hero-portrait {
+    width: min(100%, 36rem);
+    height: auto;
+    margin-top: auto;
+  }
+
+  @media (max-width: 22rem) {
+    .hero-nav-link {
+      padding-inline: 0.375rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .hero-nav {
+      order: 0;
+      width: auto;
+      margin-left: auto;
+      gap: 0.125rem;
+    }
+  }
+
+  /* Bureau : portrait à gauche (largeur --p), nom, texte et boutons à droite. */
+  @media (min-width: 64rem) {
+    .hero {
+      --p: min(46vw, 76svh);
+      /* Laisse deviner la suite de la page. */
+      min-height: min(100svh - 3.5rem, var(--p) * 1.35);
+    }
+
+    .hero-portrait {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: var(--p);
+    }
+
+    .hero-text {
+      margin-block: auto;
+      margin-left: calc(var(--p) + clamp(1.5rem, 3vw, 4rem));
+      padding-block: 1rem 2rem;
+    }
+  }
+}
+
+/* Bascule de thème : révélation circulaire depuis le bouton. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 600ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 0));
+  }
 }
